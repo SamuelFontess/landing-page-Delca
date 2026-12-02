@@ -11,6 +11,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { WhatsappLogo } from '@phosphor-icons/react';
 import { contactSchema, type ContactFormInput } from '@/lib/contact-schema';
 import { CONTACT_SUBJECTS } from '@/lib/contact';
+import { track } from '@/lib/analytics';
 
 const ease = [0.25, 0.46, 0.45, 0.94] as const;
 
@@ -83,6 +84,7 @@ const ContactSection = () => {
 
       reset();
       setIsSuccess(true);
+      track('formulario');
       setTimeout(() => setIsSuccess(false), 6000);
     } catch {
       setSubmitError('Erro de conexão. Verifique sua internet e tente novamente.');
