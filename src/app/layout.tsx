@@ -6,6 +6,8 @@ import Footer from "@/components/Footer";
 import { Analytics } from "@vercel/analytics/next";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import OrganizationSchema from "@/components/OrganizationSchema";
+import AnalyticsScripts from "@/components/AnalyticsScripts";
+import LeadClickTracking from "@/components/LeadClickTracking";
 import {
   OG_IMAGE,
   SITE_DESCRIPTION,
@@ -71,6 +73,8 @@ export default function RootLayout({
         <Footer />
         <WhatsAppButton />
         <Analytics />
+        <AnalyticsScripts />
+        <LeadClickTracking />
         <OrganizationSchema />
       </body>
     </html>

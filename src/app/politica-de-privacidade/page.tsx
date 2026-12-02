@@ -47,6 +47,15 @@ const PrivacyPolicyPage = () => {
           <p>
             Para o envio das mensagens do formulário de contato, utilizamos o serviço <strong>Resend</strong> como operador de e-mail (subprocessador). Os dados informados (nome, e-mail, telefone, assunto e mensagem) são transmitidos de forma segura à plataforma apenas para encaminhar a solicitação à nossa equipe. Não vendemos nem compartilhamos seus dados com terceiros para fins de marketing.
           </p>
+          <p>
+            Também utilizamos o <strong>Google Analytics 4</strong> para medir a audiência e entender como o site é usado. A ferramenta usa cookies e envia dados de navegação ao <strong>Google LLC</strong>, que atua como operador dessas informações.
+          </p>
+          <p>
+            Usamos ainda o <strong>Microsoft Clarity</strong> para gravar sessões e gerar mapas de calor, o que nos ajuda a melhorar a experiência do site. O texto digitado nos campos do formulário é mascarado nas gravações, e os dados são tratados pela <strong>Microsoft</strong>.
+          </p>
+          <p>
+            Se você não quiser esses cookies de análise, ajuste as configurações do seu navegador para bloqueá-los ou excluí-los.
+          </p>
 
           <h2>3. Armazenamento dos Dados</h2>
           <p>
