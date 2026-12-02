@@ -3,7 +3,6 @@ import { Lato, Oswald } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { Analytics } from "@vercel/analytics/next";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import OrganizationSchema from "@/components/OrganizationSchema";
 import AnalyticsScripts from "@/components/AnalyticsScripts";
@@ -72,7 +71,6 @@ export default function RootLayout({
         <main>{children}</main>
         <Footer />
         <WhatsAppButton />
-        <Analytics />
         <AnalyticsScripts />
         <LeadClickTracking />
         <OrganizationSchema />

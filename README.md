@@ -42,7 +42,7 @@ Este projeto foi desenvolvido com uma stack moderna, focada em performance, esca
 - **[Lucide React](https://lucide.dev/ ):** Uma biblioteca de ícones SVG leve, bonita e altamente customizável.
 - **Google Maps Platform:**
   - **[@vis.gl/react-google-maps](https://vis.gl/docs/react-google-maps ):** A biblioteca oficial do Google para integrar mapas interativos em aplicações React de forma moderna e performática.
-- **Vercel:** A plataforma de deploy escolhida, oferecendo integração contínua (CI/CD), performance global (CDN) e HTTPS automático.
+- **Cloudflare Workers:** hospedagem do site (OpenNext), CDN global e HTTPS automático. O DNS do domínio também fica na Cloudflare.
 
 ---
 
@@ -50,7 +50,7 @@ Este projeto foi desenvolvido com uma stack moderna, focada em performance, esca
 
 O design do projeto foi concebido para ser limpo, moderno e focado na identidade visual da marca DELCA, utilizando suas cores primárias (laranja e azul) como pontos de destaque. A estrutura visual alterna seções claras e escuras para criar um ritmo de leitura agradável e separar claramente os diferentes tipos de conteúdo.
 
-Você pode visualizar o resultado final do projeto através do deploy na Vercel:
+Resultado final em produção:
 **[Acesse o site do projeto aqui (EM BREVE)](https://www.delcaconstrucoes.com.br/)** 
 
 ---
@@ -86,3 +86,14 @@ $ yarn dev
 # 6. Abra seu navegador
 # O servidor de desenvolvimento estará rodando em http://localhost:3000
 ```
+
+## Deploy na Cloudflare
+
+```sh
+npm ci
+# GOOGLE_MAPS_API_KEY precisa estar no ambiente do build (.env)
+npx opennextjs-cloudflare build
+npx opennextjs-cloudflare deploy   # worker delca-site, domínios www e raiz em wrangler.jsonc
+```
+
+Segredos do Worker (`wrangler secret put`): `RESEND_API_KEY`, `RESEND_FROM_EMAIL`, `CONTACT_TO_EMAIL`, `GOOGLE_MAPS_API_KEY`. A variável `CONTACT_ALLOWED_HOSTS` está em `wrangler.jsonc`.
