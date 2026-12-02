@@ -7,7 +7,10 @@ const securityHeaders = [
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
 ];
 
+const isCloudflareBuild = process.env.NEXT_PRIVATE_STANDALONE === "true";
+
 const nextConfig: NextConfig = {
+  images: isCloudflareBuild ? { unoptimized: true } : undefined,
   async headers() {
     return [
       {
