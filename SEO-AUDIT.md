@@ -145,7 +145,7 @@ Objetivo: melhorar indexação e ranking local no Google.
 
 - **Problema:** API key visível no HTML servido.
 - **Solução:** Restringir a key no Google Cloud Console por domínio referrer (`delcaconstrucoes.com.br`).
-- **Status:** ✅ Já restrita por referenciador HTTP no Google Cloud (conferido em 07/12/2026). Pendência: referenciador da Vercel ainda listado.
+- **Status:** ✅ Restrita por referenciador HTTP no Google Cloud (07/12/2026): só `localhost:3000` e `www.delcaconstrucoes.com.br`.
 
 ---
 
@@ -155,7 +155,7 @@ O site roda na Cloudflare (Worker `delca-site`, OpenNext), não mais na Vercel.
 
 1. **Search Console:** propriedade de domínio verificada, sitemap processado. Indexação da home e da política de privacidade solicitada em 07/12.
 2. **Redirects:** `http` e a raiz redirecionam para `https://www` (2 saltos na raiz). O Search Console lista essas variantes como "Página com redirecionamento", o que é esperado.
-3. **Google Cloud:** chave restrita a Maps JavaScript API e aos referenciadores `localhost:3000`, a Vercel antiga e `www.delcaconstrucoes.com.br`. Falta remover o referenciador da Vercel (o console avisou de uso ativo de Geocoding/Static Maps ao salvar; revisar antes).
+3. **Google Cloud:** chave restrita à Maps JavaScript API e aos referenciadores `localhost:3000` e `www.delcaconstrucoes.com.br`. Referenciador da Vercel removido em 07/12/2026.
 4. **Google Business Profile:** manter NAP (nome, endereço, telefone) e horário idênticos aos do site.
 5. **`aggregateRating`:** mantido em `site.ts` (4.6 / 200), decisão do dono. Conferir periodicamente com o perfil do Google.
 6. **Subdomínio `ponto.`:** sem indexação (`X-Robots-Tag: noindex` no `bate-ponto`).
