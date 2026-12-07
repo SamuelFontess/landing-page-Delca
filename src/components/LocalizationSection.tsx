@@ -4,6 +4,7 @@ import type { ReactNode } from 'react';
 import { motion } from 'framer-motion';
 import { MapPin, Clock, Phone, ExternalLink } from 'lucide-react';
 import { WhatsappLogo } from '@phosphor-icons/react';
+import { DELIVERY_AREAS } from '@/lib/site';
 
 const ease = [0.25, 0.46, 0.45, 0.94] as const;
 
@@ -135,6 +136,22 @@ export default function LocationSection({ map }: { map: ReactNode }) {
             </a>
           </motion.div>
 
+        </div>
+
+        <div className="mt-14 border-t border-slate-200 pt-10">
+          <h3 className="font-display text-xl text-zinc-950 uppercase tracking-wide">
+            Entregamos em <span className="text-delca-orange">Parnamirim</span> e região
+          </h3>
+          <p className="mt-2 text-sm text-slate-500 max-w-xl leading-relaxed">
+            Atendemos estes bairros com entrega. Fale com a gente pelo WhatsApp para combinar o prazo.
+          </p>
+          <ul className="mt-5 flex flex-wrap gap-2">
+            {DELIVERY_AREAS.map((area) => (
+              <li key={area} className="rounded-full border border-slate-200 px-3 py-1 text-sm text-slate-600">
+                {area}
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

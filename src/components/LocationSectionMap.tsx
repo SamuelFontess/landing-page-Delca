@@ -1,7 +1,7 @@
 import GoogleMap from './GoogleMap';
 
 export default function LocationSectionMap() {
-  const apiKey = process.env.GOOGLE_MAPS_API_KEY;
+  const apiKey = process.env.GOOGLE_MAPS_API_KEY?.trim();
   if (!apiKey) {
     return (
       <div className="w-full h-full flex items-center justify-center bg-gray-200">

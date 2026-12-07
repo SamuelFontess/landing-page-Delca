@@ -1,6 +1,6 @@
-import Script from "next/script";
 import {
   AGGREGATE_RATING,
+  DELIVERY_AREAS,
   GOOGLE_MAPS_URL,
   OG_IMAGE,
   SITE_NAME,
@@ -22,6 +22,7 @@ export default function OrganizationSchema() {
       "@type": "PostalAddress",
       streetAddress: "Estrada pra Pium, 2011",
       addressLocality: "Parnamirim",
+      postalCode: "59156-400",
       addressRegion: "RN",
       addressCountry: "BR",
     },
@@ -31,6 +32,10 @@ export default function OrganizationSchema() {
       longitude: STORE_GEO.longitude,
     },
     hasMap: GOOGLE_MAPS_URL,
+    areaServed: DELIVERY_AREAS.map((name) => ({
+      "@type": "Place",
+      name: `${name}, Parnamirim, RN`,
+    })),
     aggregateRating: {
       "@type": "AggregateRating",
       ratingValue: AGGREGATE_RATING.ratingValue,
@@ -65,8 +70,7 @@ export default function OrganizationSchema() {
   };
 
   return (
-    <Script
-      id="organization-schema"
+    <script
       type="application/ld+json"
       dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
     />
