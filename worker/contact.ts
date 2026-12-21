@@ -1,4 +1,3 @@
-import { NextRequest, NextResponse } from "next/server";
 import { Resend } from "resend";
 import {
   buildContactEmailBody,
@@ -10,12 +9,8 @@ import { isContactRateLimited, contactRateLimitRetryAfterSeconds } from "@/lib/c
 import { contactSchema } from "@/lib/contact-schema";
 import { getClientIp, isTrustedContactRequest, readLimitedJsonBody } from "@/lib/contact-request";
 
-export const dynamic = "force-dynamic";
-
-const JSON_HEADERS = { "Content-Type": "application/json" } as const;
-
 function jsonResponse(body: Record<string, unknown>, status: number, extraHeaders?: HeadersInit) {
-  return NextResponse.json(body, { status, headers: { ...JSON_HEADERS, ...extraHeaders } });
+  return Response.json(body, { status, headers: extraHeaders });
 }
 
 function successResponse() {
@@ -28,7 +23,7 @@ function isHoneypotTriggered(body: unknown): boolean {
   return typeof value === "string" && value.length > 0;
 }
 
-export async function POST(request: NextRequest) {
+async function post(request: Request) {
   if (!isTrustedContactRequest(request)) {
     return jsonResponse({ error: "Requisição não autorizada." }, 403);
   }
@@ -110,6 +105,7 @@ export async function POST(request: NextRequest) {
   }
 }
 
-export async function GET() {
-  return jsonResponse({ error: "Método não permitido." }, 405, { Allow: "POST" });
+export function handleContact(request: Request) {
+  if (request.method === "POST") return post(request);
+  return Promise.resolve(jsonResponse({ error: "Método não permitido." }, 405, { Allow: "POST" }));
 }

@@ -1,4 +1,3 @@
-import type { NextRequest } from "next/server";
 import { SITE_URL } from "@/lib/site";
 
 function getAllowedHostnames(): Set<string> {
@@ -30,7 +29,7 @@ function hostnameFromHeader(value: string | null): string | null {
   }
 }
 
-export function isTrustedContactRequest(request: NextRequest): boolean {
+export function isTrustedContactRequest(request: Request): boolean {
   const allowed = getAllowedHostnames();
   const originHost = hostnameFromHeader(request.headers.get("origin"));
   const refererHost = hostnameFromHeader(request.headers.get("referer"));
@@ -41,7 +40,7 @@ export function isTrustedContactRequest(request: NextRequest): boolean {
   return false;
 }
 
-export function getClientIp(request: NextRequest): string {
+export function getClientIp(request: Request): string {
   const cloudflareIp = request.headers.get("cf-connecting-ip");
   if (cloudflareIp) {
     return cloudflareIp.trim();
@@ -54,7 +53,7 @@ export function getClientIp(request: NextRequest): string {
 }
 
 export async function readLimitedJsonBody(
-  request: NextRequest,
+  request: Request,
   maxBytes: number,
 ): Promise<
   | { ok: true; data: unknown }
