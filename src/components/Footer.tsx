@@ -16,6 +16,11 @@ const Footer = () => {
     { name: 'Avaliações', href: '/#reviews' },
     { name: 'Localização', href: '/#location' },
     { name: 'Produtos', href: '/#products' },
+    { name: 'Material Básico', href: '/produtos/material-basico' },
+    { name: 'Acabamento', href: '/produtos/acabamento' },
+    { name: 'Ferragens', href: '/produtos/ferragens' },
+    { name: 'Hidráulico', href: '/produtos/hidraulico' },
+    { name: 'Promoções', href: '/promocoes' },
     { name: 'Contato', href: '/#contact' },
   ];
 
@@ -90,7 +95,7 @@ const Footer = () => {
             className="space-y-6"
           >
             <h4 className="text-lg font-semibold text-white">Links Rápidos</h4>
-            <nav className="space-y-3">
+            <nav className="grid grid-cols-2 gap-x-6 gap-y-3">
               {quickLinks.map((link) => (
                 <a
                   key={link.name}

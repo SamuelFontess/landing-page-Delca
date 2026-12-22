@@ -12,6 +12,7 @@ const menuItems = [
   { name: 'Sobre', href: '#about' },
   { name: 'Avaliações', href: '#reviews' },
   { name: 'Produtos', href: '#products' },
+  { name: 'Promoções', href: '/promocoes' },
   { name: 'Localização', href: '#location' },
   { name: 'Contato', href: '#contact' },
 ];
@@ -47,7 +48,7 @@ const Header = () => {
       <header className="absolute top-0 left-0 right-0 z-50 bg-transparent w-full">
         <div className="container mx-auto flex items-center justify-between h-20 px-4">
           <motion.a
-            href="#hero"
+            href={isHomePage ? '#hero' : '/'}
             whileHover={{ scale: 1.05 }}
             className="flex items-center space-x-3"
           >
@@ -67,7 +68,7 @@ const Header = () => {
           </motion.a>
 
           {isHomePage && (
-            <nav className="hidden md:flex items-center space-x-6">
+            <nav className="hidden md:flex items-center space-x-1.5 lg:space-x-4 xl:space-x-6 text-xs lg:text-sm xl:text-base">
               {menuItems.map((item) => (
                 <a
                   key={item.name}
@@ -83,9 +84,9 @@ const Header = () => {
           <div className="hidden md:block">
             <Button
               asChild
-              className="bg-delca-orange hover:bg-delca-orange/90 text-white font-semibold"
+              className="bg-delca-orange hover:bg-delca-orange/90 text-white font-semibold text-xs lg:text-sm px-3 lg:px-4"
             >
-              <a href="#contact">
+              <a href={isHomePage ? '#contact' : '/#contact'}>
                 <Phone className="w-4 h-4 mr-2" />
                 Solicitar Orçamento
               </a>
