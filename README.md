@@ -77,6 +77,11 @@ GOOGLE_MAPS_API_KEY=sua_chave_google_maps
 RESEND_API_KEY=sua_chave_resend
 RESEND_FROM_EMAIL="DELCA Construções <contato@delcaconstrucoes.com.br>"
 CONTACT_TO_EMAIL=delcaconstrucoes@hotmail.com
+# Promoções do AtendeZap (sem as quatro, a seção não aparece)
+PROMOCOES_URL=
+PROMOCOES_CHAVE=
+PROMOCOES_ACCESS_ID=
+PROMOCOES_ACCESS_SECRET=
 
 # 5. Execute a aplicação
 $ npm run dev
@@ -96,4 +101,4 @@ npx opennextjs-cloudflare build
 npx opennextjs-cloudflare deploy   # worker delca-site, domínios www e raiz em wrangler.jsonc
 ```
 
-Segredos do Worker (`wrangler secret put`): `RESEND_API_KEY`, `RESEND_FROM_EMAIL`, `CONTACT_TO_EMAIL`, `GOOGLE_MAPS_API_KEY`. A variável `CONTACT_ALLOWED_HOSTS` está em `wrangler.jsonc`.
+Segredos do Worker (`wrangler secret put`): `RESEND_API_KEY`, `RESEND_FROM_EMAIL`, `CONTACT_TO_EMAIL`, `GOOGLE_MAPS_API_KEY`, `PROMOCOES_URL`, `PROMOCOES_CHAVE`, `PROMOCOES_ACCESS_ID`, `PROMOCOES_ACCESS_SECRET`. A variável `CONTACT_ALLOWED_HOSTS` está em `wrangler.jsonc`.
