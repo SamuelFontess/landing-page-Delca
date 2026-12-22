@@ -56,19 +56,19 @@ const PromotionsSection = () => {
           </h2>
         </div>
 
-        <ul className="flex gap-5 overflow-x-auto snap-x scroll-px-1 p-1 pb-4">
+        <ul className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
           {promocoes.map((promocao) => (
-            <li key={promocao.codigo} className="relative w-64 flex-shrink-0 snap-start lg:w-60">
+            <li key={promocao.codigo}>
               <a
                 href={promocaoWhatsAppLink(promocao)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group flex h-full flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white hover:border-gray-300 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-delca-orange motion-safe:transition-all motion-safe:duration-200"
               >
-                <div className="relative h-44 w-full border-b border-gray-100">
+                <div className="relative h-36 sm:h-44 w-full border-b border-gray-100">
                   <Image src={promocao.foto} alt={promocao.descricao} fill loading="lazy" className="object-contain p-4" />
                 </div>
-                <div className="flex flex-grow flex-col p-5">
+                <div className="flex flex-grow flex-col p-3 sm:p-5">
                   <h3 className="line-clamp-3 break-words text-sm font-bold text-zinc-800 group-hover:text-delca-orange">
                     {promocao.descricao}
                   </h3>
