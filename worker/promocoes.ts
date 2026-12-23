@@ -36,7 +36,7 @@ export type PromocoesDeps = {
   cache: () => Pick<Cache, "match" | "put">;
 };
 
-const defaultDeps: PromocoesDeps = {
+export const defaultDeps: PromocoesDeps = {
   fetch: (input, init) => fetch(input, init),
   now: Date.now,
   cache: () => (caches as CacheStorage & { default: Cache }).default,
@@ -127,13 +127,17 @@ async function loadList(request: Request, config: Config, deps: PromocoesDeps): 
   }
 }
 
-async function listResponse(request: Request, deps: PromocoesDeps): Promise<Response> {
+export async function promocoesVigentes(request: Request, deps: PromocoesDeps): Promise<Promocao[]> {
   const config = readConfig();
   const promocoes = config ? await loadList(request, config, deps) : [];
   const today = fortalezaDate.format(deps.now());
 
+  return promocoes.filter((promocao) => promocao.valido_ate >= today);
+}
+
+async function listResponse(request: Request, deps: PromocoesDeps): Promise<Response> {
   return Response.json(
-    { promocoes: promocoes.filter((promocao) => promocao.valido_ate >= today) },
+    { promocoes: await promocoesVigentes(request, deps) },
     { headers: { "Cache-Control": "no-store" } },
   );
 }

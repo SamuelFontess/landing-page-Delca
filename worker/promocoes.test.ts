@@ -3,10 +3,12 @@ import { createServer, type IncomingHttpHeaders } from "node:http";
 import type { AddressInfo } from "node:net";
 import { after, beforeEach, test } from "node:test";
 import { formatPreco, formatValidade, promocaoWhatsAppLink } from "../src/lib/promocoes.ts";
-import { handlePromocoes, type PromocoesDeps } from "./promocoes.ts";
+import { handlePromocoes, promocoesVigentes, type PromocoesDeps } from "./promocoes.ts";
+import { renderCards } from "./promocoes-page.ts";
 
 const SHA = "a".repeat(64);
 const SECRETS = ["chave-do-site", "access-id", "access-secret"];
+const listRequest = new Request("https://site.test/promocoes");
 
 const upstream = {
   status: 200,
@@ -226,4 +228,34 @@ test("cartão formata preço, validade e mensagem do WhatsApp", () => {
   const link = new URL(promocaoWhatsAppLink({ codigo: 7, descricao: "CANO 1/2\" & CIA" }));
   assert.equal(link.origin + link.pathname, "https://wa.me/5584996200389");
   assert.equal(link.searchParams.get("text"), "Olá! Tenho interesse na promoção: CANO 1/2\" & CIA (código 7).");
+});
+
+test("cartão da página traz nome, preço e validade, e escapa HTML e aspas da descrição", () => {
+  const html = renderCards([
+    { ...item({ descricao: 'TINTA <script>alert("x")</script> & "branca"' }), foto: `/api/promocoes/fotos/44600/${SHA}` },
+  ]);
+  const text = html.replace(/\s/g, " ");
+
+  assert.ok(html.includes("TINTA &lt;script&gt;alert(&quot;x&quot;)&lt;/script&gt; &amp; &quot;branca&quot;"), html);
+  assert.ok(!html.includes("<script>alert"), html);
+  assert.ok(text.includes("<s>R$ 588,75</s>") && text.includes("R$ 299,00") && text.includes("válido até 31/12"), text);
+  assert.ok(html.includes('alt="TINTA &lt;script&gt;') && html.includes('loading="lazy"'), html);
+});
+
+test("página sem promoção vigente ou com falha não recebe cartão", async () => {
+  assert.equal((renderCards(await promocoesVigentes(listRequest, deps)).match(/<li>/g) ?? []).length, 1);
+
+  store = new Map();
+  upstream.items = [item({ valido_ate: "2026-12-21" })];
+  assert.equal(renderCards(await promocoesVigentes(listRequest, deps)), "");
+
+  store = new Map();
+  upstream.status = 500;
+  assert.equal(renderCards(await promocoesVigentes(listRequest, deps)), "");
+});
+
+test("lista devolve só promoção vigente", async () => {
+  upstream.items = [item(), item({ codigo: 2, valido_ate: "2026-12-21" })];
+
+  assert.deepEqual((await list()).map((promocao) => promocao.codigo), [44600]);
 });
