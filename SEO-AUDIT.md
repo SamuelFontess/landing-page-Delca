@@ -22,7 +22,8 @@ Objetivo: melhorar indexação e ranking local no Google.
 | ✅ Corrigido | Sitemap com URL inconsistente |
 | ✅ Corrigido | Redirects após migração para a Cloudflare |
 | ✅ Feito | Sitemap enviado e indexação da home solicitada no Search Console |
-| 📋 Futuro | Páginas dedicadas por produto/categoria |
+| ✅ Corrigido | Páginas dedicadas por categoria e página de promoções |
+| 📋 Futuro | Páginas dedicadas por produto |
 | 📋 Futuro | Blog com conteúdo local |
 
 ---

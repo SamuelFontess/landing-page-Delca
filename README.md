@@ -42,7 +42,7 @@ Este projeto foi desenvolvido com uma stack moderna, focada em performance, esca
 - **[Lucide React](https://lucide.dev/ ):** Uma biblioteca de ícones SVG leve, bonita e altamente customizável.
 - **Google Maps Platform:**
   - **[@vis.gl/react-google-maps](https://vis.gl/docs/react-google-maps ):** A biblioteca oficial do Google para integrar mapas interativos em aplicações React de forma moderna e performática.
-- **Cloudflare Workers:** hospedagem do site (OpenNext), CDN global e HTTPS automático. O DNS do domínio também fica na Cloudflare.
+- **Cloudflare Workers:** hospedagem do site (HTML estático mais um Worker), CDN global e HTTPS automático. O DNS do domínio também fica na Cloudflare.
 
 ---
 
@@ -97,8 +97,7 @@ $ yarn dev
 ```sh
 npm ci
 # GOOGLE_MAPS_API_KEY precisa estar no ambiente do build (.env)
-npx opennextjs-cloudflare build
-npx opennextjs-cloudflare deploy   # worker delca-site, domínios www e raiz em wrangler.jsonc
+npm run cf:deploy   # worker delca-site, domínios www e raiz em wrangler.jsonc
 ```
 
 Segredos do Worker (`wrangler secret put`): `RESEND_API_KEY`, `RESEND_FROM_EMAIL`, `CONTACT_TO_EMAIL`, `GOOGLE_MAPS_API_KEY`, `PROMOCOES_URL`, `PROMOCOES_CHAVE`, `PROMOCOES_ACCESS_ID`, `PROMOCOES_ACCESS_SECRET`. A variável `CONTACT_ALLOWED_HOSTS` está em `wrangler.jsonc`.
