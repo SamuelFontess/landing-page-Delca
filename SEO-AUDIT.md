@@ -128,8 +128,8 @@ Objetivo: melhorar indexação e ranking local no Google.
 ### 13. Arquitetura single-page limita long-tail
 
 - **Problema:** Tudo em uma URL. Concorrentes com `/produtos/cimento` ranqueiam melhor para buscas específicas.
-- **Solução (futuro):** Criar páginas dedicadas por produto ou blog local (*"Como escolher cimento em Parnamirim"*).
-- **Status:** 📋 Recomendação de longo prazo
+- **Solução:** Páginas dedicadas criadas em `/produtos/material-basico`, `/produtos/acabamento`, `/produtos/ferragens` e `/produtos/hidraulico`, cada uma com title, description, canonical, trilha (BreadcrumbList) e os produtos com descrição completa. A home linka para cada uma e o sitemap as lista.
+- **Status:** ✅ Corrigido em 22/12/2026 (páginas por categoria). Página por produto ou blog local continua sendo recomendação futura.
 
 ---
 

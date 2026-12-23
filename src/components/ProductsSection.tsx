@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import Image from 'next/image';
+import Link from 'next/link';
 import { productsData } from '@/data/products';
 import { Button } from '@/components/ui/button';
 import { ArrowRight } from 'lucide-react';
@@ -74,7 +75,7 @@ const ProductsSection = () => {
           })}
         </div>
 
-        {productsData.map(({ category, products }) => (
+        {productsData.map(({ category, slug, products }) => (
           <div
             key={category}
             hidden={activeCategory !== category}
@@ -112,6 +113,13 @@ const ProductsSection = () => {
                 </div>
               </article>
             ))}
+            <Link
+              href={`/produtos/${slug}`}
+              className="col-span-full justify-self-center sm:justify-self-end mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-delca-orange hover:text-zinc-950 transition-colors duration-200"
+            >
+              Ver tudo em {category}
+              <ArrowRight className="w-4 h-4" />
+            </Link>
           </div>
         ))}
 
