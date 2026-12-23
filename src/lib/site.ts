@@ -3,10 +3,10 @@ export const SITE_URL = "https://www.delcaconstrucoes.com.br";
 export const SITE_NAME = "DELCA Construções";
 
 export const SITE_TITLE =
-  "DELCA Construções | Materiais de Construção em Parnamirim, RN";
+  "Material de Construção em Parnamirim, RN | DELCA";
 
 export const SITE_DESCRIPTION =
-  "Mais de 15 anos fornecendo cimento, tijolos, tintas e ferragens em Parnamirim/RN. Entrega rápida e melhor preço da região. Solicite seu orçamento!";
+  "Cimento, tijolo, areia, piso, tinta e ferragens, com entrega em Parnamirim e região. Peça seu orçamento pelo WhatsApp: (84) 99620-0389.";
 
 export const OG_IMAGE = "/opengraph.jpeg";
 

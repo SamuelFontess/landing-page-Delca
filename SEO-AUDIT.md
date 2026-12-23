@@ -65,7 +65,7 @@ Objetivo: melhorar indexação e ranking local no Google.
 ### 5. Title tag com 134 caracteres
 
 - **Problema:** `generateMetadata()` concatenava 5 nomes de produtos ao title (~134 chars). Google trunca em ~60 caracteres.
-- **Solução:** Title fixo de ~55 chars: `DELCA Construções | Materiais de Construção em Parnamirim, RN`. Removido `generateMetadata()` dinâmico da homepage.
+- **Solução:** Title fixo de ~55 chars: `DELCA Construções | Materiais de Construção em Parnamirim, RN`. Removido `generateMetadata()` dinâmico da homepage. Trocado em 23/12/2026, por CTR baixo (1,4%), para `Material de Construção em Parnamirim, RN | DELCA`.
 - **Status:** ✅ Corrigido em `layout.tsx` + remoção de override em `page.tsx`
 
 ---
@@ -81,7 +81,7 @@ Objetivo: melhorar indexação e ranking local no Google.
 ### 7. Meta description repetitiva
 
 - **Problema:** Description repetia produtos já citados no title e ultrapassava o limite ideal (~155 chars).
-- **Solução:** Description única com CTA: *"Mais de 15 anos fornecendo cimento, tijolos, tintas e ferragens em Parnamirim/RN..."*
+- **Solução:** Description única com CTA: *"Mais de 15 anos fornecendo cimento, tijolos, tintas e ferragens em Parnamirim/RN..."* Trocada em 23/12/2026 por uma com entrega e WhatsApp, sem "melhor preço da região".
 - **Status:** ✅ Corrigido em `src/lib/site.ts`
 
 ---
