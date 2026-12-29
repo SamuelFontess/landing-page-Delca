@@ -32,7 +32,7 @@ export const productsData: ProductCategory[] = [
       "O material básico é a base de qualquer obra: cimento, areia e brita fazem o concreto, o tijolo levanta as paredes, a treliça reforça lajes e vigas, e a telha e a caixa d'água fecham a cobertura e o abastecimento de água.",
       "Para pedir o orçamento, já separe o que muda de uma obra para outra: o tipo de cimento (CP-II ou CP-IV), a areia (fina, média ou grossa), a brita (0, 1 ou 2) e o tamanho da caixa d'água. Aqui você também encontra a pintura asfáltica, usada para impermeabilizar baldrames contra a umidade. Se tiver dúvida entre as opções, fale com a nossa equipe.",
     ],
-    whatsapp: "Olá! Quero um orçamento de material básico (cimento, areia, tijolo) para minha obra.",
+    whatsapp: "Olá! Vim pelo site e quero um orçamento de material básico (cimento, areia, tijolo) para minha obra.",
     icon: BrickWall,
     color: "bg-delca-orange",
     products: [
@@ -56,7 +56,7 @@ export const productsData: ProductCategory[] = [
       "O acabamento é a etapa que dá aspecto e conforto à obra: piso, pintura, rejunte e louças definem o resultado final de cada cômodo. Por isso costuma ser a fase em que a escolha entre as opções mais pesa no visual da casa.",
       "Para paredes internas, a massa corrida deixa a superfície lisa antes da tinta acrílica; em áreas externas, a textura protege e disfarça imperfeições. Para assentar porcelanato ou pedra, use argamassa AC-III e termine com rejunte flexível, que é impermeável e anti-fungos.",
     ],
-    whatsapp: "Olá! Quero um orçamento de material de acabamento (tinta, piso, argamassa).",
+    whatsapp: "Olá! Vim pelo site e quero um orçamento de material de acabamento (tinta, piso, argamassa).",
     icon: PaintBucket,
     color: "bg-delca-blue",
     products: [
@@ -80,7 +80,7 @@ export const productsData: ProductCategory[] = [
       "Ferragens e ferramentas são os itens que fazem a obra andar e ficam fixados nela: fechaduras, dobradiças e cadeados ficam em portas e portões, enquanto serra, carrinho, escada e trena ajudam do início ao fim do serviço.",
       "Escolha pelo uso. A dobradiça de aço é indicada para portas de madeira, o cadeado de latão para portões e o arame recozido para amarrar a ferragem do concreto. Para cortar cerâmica, porcelanato e pedra, use a serra mármore; para levar material de um lado a outro, o carrinho de mão. A escada de alumínio tem opções de 5 e 7 degraus, com pés antiderrapantes.",
     ],
-    whatsapp: "Olá! Quero um orçamento de ferragens e ferramentas para minha obra.",
+    whatsapp: "Olá! Vim pelo site e quero um orçamento de ferragens e ferramentas para minha obra.",
     icon: Wrench,
     color: "bg-delca-red",
     products: [
@@ -104,7 +104,7 @@ export const productsData: ProductCategory[] = [
       "A parte hidráulica leva e devolve a água da casa: tubos e conexões formam a rede de água e esgoto, registros controlam o fluxo, e torneiras, chuveiros e sifões são os pontos de uso.",
       "Na hora de pedir, informe o diâmetro do tubo, que vai de 20mm a 100mm, e se o uso é para água ou esgoto. Nas conexões, diga também se a água é fria ou quente. Para trocar a resistência do chuveiro, tenha em mãos a marca e o modelo do aparelho.",
     ],
-    whatsapp: "Olá! Quero um orçamento de material hidráulico (tubos, conexões, torneiras).",
+    whatsapp: "Olá! Vim pelo site e quero um orçamento de material hidráulico (tubos, conexões, torneiras).",
     icon: ShowerHead,
     color: "bg-delca-blue",
     products: [

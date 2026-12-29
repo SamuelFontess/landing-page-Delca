@@ -4,7 +4,7 @@ import type { ReactNode } from 'react';
 import { motion } from 'framer-motion';
 import { MapPin, Clock, Phone, ExternalLink } from 'lucide-react';
 import { WhatsappLogo } from '@phosphor-icons/react';
-import { DELIVERY_AREAS } from '@/lib/site';
+import { DELIVERY_AREAS, whatsAppLink } from '@/lib/site';
 
 const ease = [0.25, 0.46, 0.45, 0.94] as const;
 
@@ -104,7 +104,7 @@ export default function LocationSection({ map }: { map: ReactNode }) {
                 <p className="mt-1 text-sm font-bold text-zinc-900">(84) 99620-0389</p>
               </div>
               <a
-                href="https://wa.me/5584996200389"
+                href={whatsAppLink()}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex-shrink-0 px-4 py-2 text-xs font-semibold bg-emerald-500 text-white rounded-lg hover:bg-emerald-600 transition-colors"

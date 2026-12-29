@@ -8,6 +8,18 @@ export const SITE_TITLE =
 export const SITE_DESCRIPTION =
   "Cimento, tijolo, areia, piso, tinta e ferragens, com entrega em Parnamirim e região. Peça seu orçamento pelo WhatsApp: (84) 99620-0389.";
 
+// O AtendeZap marca a origem "Site" por entry_point=site ou, se o WhatsApp não repassar, por "Vi no site", "Vim pelo site" ou "(código N)" no texto.
+// Não use wa.me: o redirecionamento dele descarta app e entry_point.
+const WHATSAPP_URL = "https://api.whatsapp.com/send";
+
+export function isWhatsAppLink(href: string): boolean {
+  return href.startsWith(WHATSAPP_URL);
+}
+
+export function whatsAppLink(message = "Olá! Vim pelo site e gostaria de fazer um orçamento ou tirar uma dúvida."): string {
+  return `${WHATSAPP_URL}?phone=5584996200389&text=${encodeURIComponent(message)}&app=site&entry_point=site`;
+}
+
 export const OG_IMAGE = "/opengraph.jpeg";
 
 export const GA4_MEASUREMENT_ID = "G-MVX7ZR1BM9";

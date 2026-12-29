@@ -1,3 +1,5 @@
+import { whatsAppLink } from "./site.ts";
+
 export type Promocao = {
   codigo: number;
   descricao: string;
@@ -20,6 +22,5 @@ export function formatValidade(validoAte: string): string {
 }
 
 export function promocaoWhatsAppLink({ codigo, descricao }: Pick<Promocao, "codigo" | "descricao">): string {
-  const message = `Olá! Tenho interesse na promoção: ${descricao} (código ${codigo}).`;
-  return `https://wa.me/5584996200389?text=${encodeURIComponent(message)}`;
+  return whatsAppLink(`Olá! Vi no site a promoção: ${descricao} (código ${codigo}).`);
 }

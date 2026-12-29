@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ArrowRight, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { productsData } from "@/data/products";
-import { DELIVERY_AREAS, SITE_URL } from "@/lib/site";
+import { DELIVERY_AREAS, SITE_URL, whatsAppLink } from "@/lib/site";
 
 export const dynamicParams = false;
 
@@ -37,7 +37,7 @@ const CategoryPage = async ({
   const data = productsData.find((item) => item.slug === categoria)!;
   const others = productsData.filter((item) => item.slug !== categoria);
   const pageUrl = `${SITE_URL}/produtos/${data.slug}`;
-  const whatsapp = `https://wa.me/5584996200389?text=${encodeURIComponent(data.whatsapp)}`;
+  const whatsapp = whatsAppLink(data.whatsapp);
 
   return (
     <div className="bg-white">

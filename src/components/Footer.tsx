@@ -5,6 +5,7 @@ import { Phone, Mail, MapPin, Clock, Facebook, Instagram } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { WhatsappLogo } from "@phosphor-icons/react";
+import { whatsAppLink } from "@/lib/site";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -27,7 +28,7 @@ const Footer = () => {
   const socialLinks = [
     { icon: Facebook, href: 'https://www.facebook.com/delcacons/?locale=pt_BR', color: 'hover:text-blue-600' },
     { icon: Instagram, href: 'https://www.instagram.com/delcaconstrucao/', color: 'hover:text-pink-600' },
-    { icon: WhatsappLogo, href: 'https://wa.me/5584996200389', color: 'hover:text-green-500' },
+    { icon: WhatsappLogo, href: whatsAppLink(), color: 'hover:text-green-500' },
     { icon: Mail, href: 'mailto:delcaconstrucoes@hotmail.com', color: 'hover:text-red-500' },
   ];
 

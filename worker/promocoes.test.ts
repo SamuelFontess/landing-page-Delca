@@ -226,8 +226,11 @@ test("cartão formata preço, validade e mensagem do WhatsApp", () => {
   assert.equal(formatPreco("1299.90").replace(/\s/g, " "), "R$ 1.299,90");
   assert.equal(formatValidade("2026-12-05"), "05/12");
   const link = new URL(promocaoWhatsAppLink({ codigo: 7, descricao: "CANO 1/2\" & CIA" }));
-  assert.equal(link.origin + link.pathname, "https://wa.me/5584996200389");
-  assert.equal(link.searchParams.get("text"), "Olá! Tenho interesse na promoção: CANO 1/2\" & CIA (código 7).");
+  assert.equal(link.origin + link.pathname, "https://api.whatsapp.com/send");
+  assert.equal(link.searchParams.get("phone"), "5584996200389");
+  assert.equal(link.searchParams.get("app"), "site");
+  assert.equal(link.searchParams.get("entry_point"), "site");
+  assert.equal(link.searchParams.get("text"), "Olá! Vi no site a promoção: CANO 1/2\" & CIA (código 7).");
 });
 
 test("cartão da página traz nome, preço e validade, e escapa HTML e aspas da descrição", () => {

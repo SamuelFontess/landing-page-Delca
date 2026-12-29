@@ -2,15 +2,12 @@
 
 import { motion } from 'framer-motion';
 import Image from 'next/image';
+import { whatsAppLink } from '@/lib/site';
 
 const WhatsAppButton = () => {
-  const phoneNumber = '5584996200389';
-  const defaultMessage = 'Olá! Gostaria de fazer um orçamento ou tirar uma dúvida.';
-  const whatsappLink = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(defaultMessage )}`;
-
   return (
     <motion.a
-      href={whatsappLink}
+      href={whatsAppLink()}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Fale conosco pelo WhatsApp"

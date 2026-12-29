@@ -41,12 +41,21 @@ export function PromocaoCard({ promocao }: { promocao: Promocao }) {
           h("p", { className: "text-xs text-slate-500" }, h("span", { className: "sr-only" }, "De "), h("s", null, formatPreco(promocao.preco_normal))),
           h(
             "p",
-            { className: "text-slate-500" },
+            { className: "whitespace-nowrap" },
             h("span", { className: "sr-only" }, "Por "),
-            h("strong", { className: "font-display text-2xl text-delca-orange" }, formatPreco(promocao.preco_promocional)),
-            promocao.unidade && h("span", { className: "text-xs" }, ` / ${promocao.unidade}`),
+            h("strong", { className: "font-display text-xl text-delca-orange sm:text-2xl" }, formatPreco(promocao.preco_promocional)),
           ),
-          h("p", { className: "mt-2 text-xs text-slate-500" }, `válido até ${formatValidade(promocao.valido_ate)}`),
+          // Linha reservada mesmo sem unidade, para o preço alinhar com o dos cartões vizinhos.
+          h("p", { className: "min-h-4 truncate text-xs text-slate-500" }, promocao.unidade && `por ${promocao.unidade}`),
+          h("p", { className: "mt-1 text-xs text-slate-500" }, `válido até ${formatValidade(promocao.valido_ate)}`),
+          h(
+            "span",
+            {
+              className:
+                "mt-3 flex items-center justify-center rounded-lg bg-emerald-700 px-2 py-2.5 text-center text-xs font-bold text-white group-hover:bg-emerald-800 sm:text-sm motion-safe:transition-colors",
+            },
+            "Pedir no WhatsApp",
+          ),
         ),
       ),
     ),

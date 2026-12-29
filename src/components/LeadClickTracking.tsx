@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { track } from "@/lib/analytics";
+import { isWhatsAppLink } from "@/lib/site";
 
 export default function LeadClickTracking() {
   useEffect(() => {
@@ -11,7 +12,7 @@ export default function LeadClickTracking() {
       }
 
       const href = event.target.closest("a[href]")?.getAttribute("href") ?? "";
-      if (href.startsWith("https://wa.me")) {
+      if (isWhatsAppLink(href)) {
         track("whatsapp");
       } else if (href.startsWith("tel:")) {
         track("telefone");

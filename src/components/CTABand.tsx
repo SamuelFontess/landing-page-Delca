@@ -3,6 +3,7 @@
 import { motion } from 'framer-motion';
 import { WhatsappLogo } from '@phosphor-icons/react';
 import { scrollToSection } from '@/lib/scroll';
+import { whatsAppLink } from '@/lib/site';
 
 const ease = [0.25, 0.46, 0.45, 0.94] as const;
 
@@ -39,7 +40,7 @@ const CTABand = () => {
               Ver produtos
             </button>
             <a
-              href="https://wa.me/5584996200389"
+              href={whatsAppLink()}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 px-7 py-3 rounded-lg bg-emerald-500 text-white text-sm font-semibold hover:bg-emerald-600 transition-colors duration-200"

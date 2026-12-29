@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { whatsAppLink } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Promoções de material de construção em Parnamirim",
@@ -39,7 +40,7 @@ export default function PromocoesPage() {
           <p id="promocoes-reserva" className="text-zinc-800">
             Consulte as promoções de hoje pelo{" "}
             <a
-              href="https://wa.me/5584996200389"
+              href={whatsAppLink()}
               target="_blank"
               rel="noopener noreferrer"
               className="font-bold text-delca-orange underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-delca-orange"

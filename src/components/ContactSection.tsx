@@ -12,6 +12,7 @@ import { WhatsappLogo } from '@phosphor-icons/react';
 import { contactSchema, type ContactFormInput } from '@/lib/contact-schema';
 import { CONTACT_SUBJECTS } from '@/lib/contact';
 import { track } from '@/lib/analytics';
+import { whatsAppLink } from '@/lib/site';
 
 const ease = [0.25, 0.46, 0.45, 0.94] as const;
 
@@ -20,7 +21,7 @@ const channels = [
     icon: WhatsappLogo,
     label: 'WhatsApp',
     value: '(84) 99620-0389',
-    href: 'https://wa.me/5584996200389',
+    href: whatsAppLink(),
     iconColor: '#25D366',
     bg: '#F0FFF6',
   },
