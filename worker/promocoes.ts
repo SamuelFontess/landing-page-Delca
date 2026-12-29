@@ -5,9 +5,9 @@ const LIST_PATH = "/api/promocoes";
 const PHOTO_PATH = /^\/api\/promocoes\/fotos\/([0-9]{1,9})\/([0-9a-f]{64})$/;
 const UPSTREAM_PHOTO_PATH = /^\/v1\/site\/fotos\/([0-9]{1,9})\/([0-9a-f]{64})$/;
 
-const FRESH_MS = 5 * 60_000;
-const STALE_MS = 10 * 60_000;
-const LIST_TIMEOUT_MS = 3_000;
+export const FRESH_MS = 5 * 60_000;
+export const STALE_MS = 10 * 60_000;
+export const LIST_TIMEOUT_MS = 3_000;
 const PHOTO_TIMEOUT_MS = 10_000;
 const MAX_PHOTO_BYTES = 5 * 1024 * 1024;
 
@@ -46,7 +46,7 @@ type Config = { url: string; headers: Record<string, string> };
 
 type CachedList = { obtidoEm: number; promocoes: Promocao[] };
 
-function readConfig(): Config | null {
+export function readConfig(): Config | null {
   const url = process.env.PROMOCOES_URL?.replace(/\/+$/, "");
   const key = process.env.PROMOCOES_CHAVE;
   const accessId = process.env.PROMOCOES_ACCESS_ID;
@@ -63,16 +63,16 @@ function readConfig(): Config | null {
   };
 }
 
-function cacheKey(request: Request, path: string): string {
+export function cacheKey(request: Request, path: string): string {
   return new URL(`/__cache${path}`, request.url).href;
 }
 
-function warnFailure(message: string) {
+export function warnFailure(message: string) {
   return (err: unknown) => console.warn(`[promocoes] ${message}:`, err instanceof Error ? err.name : "erro");
 }
 
 // "manual" keeps the Access headers from following a redirect to another host.
-function fetchUpstream(config: Config, path: string, timeoutMs: number, deps: PromocoesDeps) {
+export function fetchUpstream(config: Config, path: string, timeoutMs: number, deps: PromocoesDeps) {
   return deps.fetch(`${config.url}${path}`, {
     headers: config.headers,
     redirect: "manual",

@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { ProductOptions } from "@/components/ProductOptions";
 import { productsData } from "@/data/products";
 import { DELIVERY_AREAS, SITE_URL, whatsAppLink } from "@/lib/site";
 
@@ -68,13 +69,13 @@ const CategoryPage = async ({
 
       <section className="py-14">
         <div className="container mx-auto px-6 max-w-6xl">
-          <div className="grid gap-5 md:grid-cols-2 items-start">
+          <div className="grid gap-5 md:grid-cols-2">
             {data.products.map((product) => (
               <article
                 key={product.name}
-                className="bg-white border border-gray-200 rounded-2xl overflow-hidden flex flex-col sm:flex-row"
+                className="bg-white border border-gray-200 rounded-2xl overflow-hidden flex flex-col sm:flex-row md:flex-col lg:flex-row"
               >
-                <div className="relative w-full sm:w-56 h-44 sm:h-auto flex-shrink-0 bg-white border-b sm:border-b-0 sm:border-r border-gray-100">
+                <div className="relative w-full sm:w-40 md:w-full lg:w-40 h-44 sm:h-auto md:h-44 lg:h-auto flex-shrink-0 bg-white border-b sm:border-b-0 sm:border-r md:border-b md:border-r-0 lg:border-b-0 lg:border-r border-gray-100">
                   <Image
                     src={product.image}
                     alt={`${product.name} — DELCA Construções, Parnamirim RN`}
@@ -83,17 +84,10 @@ const CategoryPage = async ({
                     className="p-4"
                   />
                 </div>
-                <div className="p-5 flex flex-col flex-grow">
+                <div className="p-4 sm:p-5 flex flex-col flex-grow min-w-0">
                   <h2 className="text-lg font-bold text-zinc-800">{product.name}</h2>
-                  <p className="mt-2 text-sm text-slate-500 leading-relaxed">{product.description}</p>
-                  <ul className="mt-3 space-y-1.5">
-                    {product.features.map((feature) => (
-                      <li key={feature} className="flex items-start gap-2 text-xs text-slate-500">
-                        <span className="mt-1.5 w-1 h-1 rounded-full bg-delca-orange flex-shrink-0" />
-                        {feature}
-                      </li>
-                    ))}
-                  </ul>
+                  <ProductOptions product={product} />
+                  <p className="mt-3 text-sm text-slate-500 leading-relaxed">{product.description}</p>
                 </div>
               </article>
             ))}
