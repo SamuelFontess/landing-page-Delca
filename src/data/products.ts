@@ -40,13 +40,13 @@ export const productsData: ProductCategory[] = [
     h1: "Material Básico de Construção em Parnamirim",
     intro: [
       "O material básico é a base de qualquer obra: cimento, areia e brita fazem o concreto, o tijolo levanta as paredes, a treliça reforça lajes e vigas, e a telha e a caixa d'água fecham a cobertura e o abastecimento de água.",
-      "Para pedir o orçamento, já separe o que muda de uma obra para outra: o tipo de cimento (CP-II ou CP-IV), a areia (fina, média ou grossa), a brita (0, 1 ou 2) e o tamanho da caixa d'água. Aqui você também encontra a pintura asfáltica, usada para impermeabilizar baldrames contra a umidade. Se tiver dúvida entre as opções, fale com a nossa equipe.",
+      "Para pedir o orçamento, já separe o que muda de uma obra para outra: a quantidade de sacos de cimento, a areia (fina, média ou grossa), a brita (0, 1 ou 2) e o tamanho da caixa d'água. Aqui você também encontra a pintura asfáltica, usada para impermeabilizar baldrames contra a umidade. Se tiver dúvida entre as opções, fale com a nossa equipe.",
     ],
     whatsapp: "Olá! Vim pelo site e quero um orçamento de material básico (cimento, areia, tijolo) para minha obra.",
     icon: BrickWall,
     color: "bg-delca-orange",
     products: [
-      { name: "Cimento", image: "/products/Material-basico/cimento.webp", features: ["Tipos CP-II e CP-IV", "Alta resistência estrutural", "Secagem rápida para obras ágeis"], description: "Cimento de alta performance em Parnamirim. Oferecemos os tipos CP-II e CP-IV, ideais para sua obra. Nossa entrega rápida em Parnamirim e região garante que você tenha o material para sua construção civil com o melhor preço. Garanta a fundação da sua obra com nosso cimento de alta resistência estrutural.", options: [
+      { name: "Cimento", image: "/products/Material-basico/cimento.webp", features: ["Cimento CP V, saco de 40 kg", "Alta resistência estrutural", "Secagem rápida para obras ágeis"], description: "Cimento de alta performance em Parnamirim. Trabalhamos com o CP V, em saco de 40 kg, ideal para sua obra. Nossa entrega rápida em Parnamirim e região garante que você tenha o material para sua construção civil com o melhor preço. Garanta a fundação da sua obra com nosso cimento de alta resistência estrutural.", options: [
         { codigo: 663, nome: "Cimento CP V", nomeCompleto: "Cimento CP V", venda: "saco 40 kg" },
       ] },
       { name: "Tijolo Cerâmico", image: "/products/Material-basico/tijolo.webp", features: ["Excelente isolamento térmico", "Ideal para alvenaria de vedação", "Material leve e resistente"], description: "Procurando tijolo cerâmico em Parnamirim? Nossos tijolos são de alta qualidade e perfeitos para a alvenaria de vedação. Atendemos Parnamirim e Cajupiranga com o melhor preço de tijolo da região, com material leve e resistente para sua construção.", options: [
@@ -76,7 +76,7 @@ export const productsData: ProductCategory[] = [
         { codigo: 9759, nome: "Telha Eternit 1,83 x 1,10 m, 6 mm", nomeCompleto: "Telha ondulada Eternit 1,83 x 1,10 m, 6 mm", venda: "unidade" },
         { codigo: 33650, nome: "Telha Eternit 2,44 x 1,10 m, 6 mm", nomeCompleto: "Telha ondulada Eternit 2,44 x 1,10 m, 6 mm", venda: "unidade" },
       ] },
-      { name: "Caixa d'Água", image: "/products/Material-basico/caixa-dagua.webp", features: ["Marca Fortlev", "Capacidade de 1.000L a 10.000L", "Fácil instalação e vedação segura"], description: "Caixa d'água da marca Fortlev para garantir o abastecimento da sua casa. Com entrega em Parnamirim, temos modelos de 1.000L, 5.000L e 10.000L. É a solução completa para o sistema de água da sua construção.", options: [
+      { name: "Caixa d'Água", image: "/products/Material-basico/caixa-dagua.webp", features: ["Marca Fortlev", "Capacidade de 500L a 5.000L", "Fácil instalação e vedação segura"], description: "Caixa d'água da marca Fortlev para garantir o abastecimento da sua casa. Com entrega em Parnamirim, temos modelos de 500L, 1.000L, 2.000L e 5.000L. É a solução completa para o sistema de água da sua construção.", options: [
         { codigo: 4219, nome: "Fortlev 500 L", nomeCompleto: "Caixa d'água Fortlev 500 L", venda: "unidade" },
         { codigo: 4200, nome: "Fortlev 1.000 L", nomeCompleto: "Caixa d'água Fortlev 1.000 L", venda: "unidade" },
         { codigo: 11827, nome: "Fortlev 2.000 L", nomeCompleto: "Caixa d'água Fortlev 2.000 L", venda: "unidade" },
@@ -149,13 +149,13 @@ export const productsData: ProductCategory[] = [
     h1: "Ferragens e Ferramentas em Parnamirim",
     intro: [
       "Ferragens e ferramentas são os itens que fazem a obra andar e ficam fixados nela: fechaduras, dobradiças e cadeados ficam em portas e portões, enquanto serra, carrinho, escada e trena ajudam do início ao fim do serviço.",
-      "Escolha pelo uso. A dobradiça de aço é indicada para portas de madeira, o cadeado de latão para portões e o arame recozido para amarrar a ferragem do concreto. Para cortar cerâmica, porcelanato e pedra, use a serra mármore; para levar material de um lado a outro, o carrinho de mão. A escada de alumínio tem opções de 5 e 7 degraus, com pés antiderrapantes.",
+      "Escolha pelo uso. A dobradiça de aço é indicada para portas de madeira, o cadeado para portões e o arame recozido para amarrar a ferragem do concreto. Para cortar cerâmica, porcelanato e pedra, use a serra mármore; para levar material de um lado a outro, o carrinho de mão. A escada de alumínio tem opções de 5 e 7 degraus, com pés antiderrapantes.",
     ],
     whatsapp: "Olá! Vim pelo site e quero um orçamento de ferragens e ferramentas para minha obra.",
     icon: Wrench,
     color: "bg-delca-red",
     products: [
-      { name: "Fechadura para Porta", image: "/products/Ferragens/fechadura.webp", features: ["Acabamento em aço inox escovado", "Alta segurança para sua casa", "Design moderno e elegante"], description: "Fechadura de alta segurança para portas de madeira ou metal. Oferecemos as melhores ferramentas e ferragens para construção em Parnamirim RN, com acabamento em aço inox e design moderno para sua casa.", options: [
+      { name: "Fechadura para Porta", image: "/products/Ferragens/fechadura.webp", features: ["Modelos cromados e digital", "Alta segurança para sua casa", "Design moderno e elegante"], description: "Fechadura de alta segurança para portas de madeira ou metal. Oferecemos as melhores ferramentas e ferragens para construção em Parnamirim RN, com modelos cromados e digital e design moderno para sua casa.", options: [
         { codigo: 23795, nome: "Capri cromada interna", nomeCompleto: "Fechadura Capri cromada interna", venda: "unidade" },
         { codigo: 21032, nome: "Capri cromada para banheiro", nomeCompleto: "Fechadura Capri cromada para banheiro", venda: "unidade" },
         { codigo: 21024, nome: "Capri cromada externa", nomeCompleto: "Fechadura Capri cromada externa", venda: "unidade" },
@@ -166,7 +166,7 @@ export const productsData: ProductCategory[] = [
         { codigo: 24384, nome: "Zincada 3.1/2\"", nomeCompleto: "Dobradiça de aço zincada 3.1/2\" x 2.5/16\"", venda: "cartela com 3" },
         { codigo: 24287, nome: "Cromada 3 x 2.1/2\" com anel", nomeCompleto: "Dobradiça de aço leve cromada 3\" x 2.1/2\" com anel", venda: "cartela com 3" },
       ] },
-      { name: "Cadeado de Latão 40mm", image: "/products/Ferragens/cadeado.webp", features: ["Corpo em latão maciço", "Haste de aço cementado", "Máxima segurança para portões"], description: "Cadeado de latão 40mm resistente e seguro. Se você precisa de segurança para o seu portão, proteja seu patrimônio com os melhores cadeados do mercado, com corpo em latão maciço e haste de aço cementado.", options: [
+      { name: "Cadeado", image: "/products/Ferragens/cadeado.webp", features: ["Modelos de 30mm e 40mm", "Haste de aço cementado", "Máxima segurança para portões"], description: "Cadeados de 30mm e 40mm, resistentes e seguros. Se você precisa de segurança para o seu portão, proteja seu patrimônio com os melhores cadeados do mercado, com haste de aço cementado.", options: [
         { codigo: 34169, nome: "Stam 40 mm", nomeCompleto: "Cadeado Stam 40 mm zamac latonado", venda: "unidade" },
         { codigo: 1839, nome: "Pado 40 mm", nomeCompleto: "Cadeado Pado E-40 mm", venda: "unidade" },
         { codigo: 34142, nome: "30 mm", nomeCompleto: "Cadeado zamac latonado 30 mm", venda: "unidade" },
