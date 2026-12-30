@@ -7,13 +7,7 @@ import WhatsAppButton from "@/components/WhatsAppButton";
 import OrganizationSchema from "@/components/OrganizationSchema";
 import AnalyticsScripts from "@/components/AnalyticsScripts";
 import LeadClickTracking from "@/components/LeadClickTracking";
-import {
-  OG_IMAGE,
-  SITE_DESCRIPTION,
-  SITE_NAME,
-  SITE_TITLE,
-  SITE_URL,
-} from "@/lib/site";
+import { pageMetadata, SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from "@/lib/site";
 
 const lato = Lato({
   subsets: ["latin"],
@@ -31,32 +25,7 @@ const oswald = Oswald({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: SITE_TITLE,
-  description: SITE_DESCRIPTION,
-  alternates: {
-    canonical: `${SITE_URL}/`,
-  },
-  openGraph: {
-    title: SITE_TITLE,
-    description: SITE_DESCRIPTION,
-    url: `${SITE_URL}/`,
-    siteName: SITE_NAME,
-    images: [
-      {
-        url: OG_IMAGE,
-        width: 1200,
-        height: 630,
-      },
-    ],
-    locale: "pt_BR",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: SITE_TITLE,
-    description: SITE_DESCRIPTION,
-    images: [OG_IMAGE],
-  },
+  ...pageMetadata(SITE_TITLE, SITE_DESCRIPTION, "/"),
 };
 
 export default function RootLayout({

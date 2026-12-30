@@ -36,7 +36,7 @@ export const productsData: ProductCategory[] = [
     category: "Material Básico",
     slug: "material-basico",
     title: "Material Básico de Construção em Parnamirim | DELCA",
-    description: "Cimento, tijolo, areia, brita, treliça, telha e caixa d'água em Parnamirim, RN. Veja os itens de material básico da DELCA e peça orçamento.",
+    description: "Cimento, tijolo, areia, brita, treliça, telha e caixa d'água em Parnamirim, RN. Veja os preços da DELCA e peça pelo WhatsApp.",
     h1: "Material Básico de Construção em Parnamirim",
     intro: [
       "O material básico é a base de qualquer obra: cimento, areia e brita fazem o concreto, o tijolo levanta as paredes, a treliça reforça lajes e vigas, e a telha e a caixa d'água fecham a cobertura e o abastecimento de água.",
@@ -88,7 +88,7 @@ export const productsData: ProductCategory[] = [
     category: "Acabamento",
     slug: "acabamento",
     title: "Acabamento para Obra em Parnamirim, RN | DELCA",
-    description: "Tinta acrílica, porcelanato, argamassa, rejunte, vaso sanitário, massa corrida, textura e luminária de LED em Parnamirim. Veja os itens e peça orçamento.",
+    description: "Tinta acrílica, porcelanato, argamassa, rejunte, vaso sanitário, massa corrida, textura e luminária de LED em Parnamirim. Veja preços e peça pelo WhatsApp.",
     h1: "Materiais de Acabamento em Parnamirim",
     intro: [
       "O acabamento é a etapa que dá aspecto e conforto à obra: piso, pintura, rejunte e louças definem o resultado final de cada cômodo. Por isso costuma ser a fase em que a escolha entre as opções mais pesa no visual da casa.",
@@ -145,7 +145,7 @@ export const productsData: ProductCategory[] = [
     category: "Ferragens",
     slug: "ferragens",
     title: "Ferragens e Ferramentas em Parnamirim, RN | DELCA",
-    description: "Fechadura, dobradiça, cadeado, arame recozido, serra mármore, carrinho de mão, escada e trena em Parnamirim. Veja as ferragens da DELCA e peça orçamento.",
+    description: "Fechadura, dobradiça, cadeado, arame recozido, serra mármore, carrinho de mão, escada e trena em Parnamirim. Veja preços e peça pelo WhatsApp.",
     h1: "Ferragens e Ferramentas em Parnamirim",
     intro: [
       "Ferragens e ferramentas são os itens que fazem a obra andar e ficam fixados nela: fechaduras, dobradiças e cadeados ficam em portas e portões, enquanto serra, carrinho, escada e trena ajudam do início ao fim do serviço.",
@@ -202,7 +202,7 @@ export const productsData: ProductCategory[] = [
     category: "Hidráulico",
     slug: "hidraulico",
     title: "Materiais Hidráulicos em Parnamirim, RN | DELCA",
-    description: "Torneiras, conexões, registros, tubos de PVC, sifão, chuveiro elétrico, resistência e filtro de água em Parnamirim. Veja os itens e peça orçamento.",
+    description: "Torneiras, conexões, registros, tubos de PVC, sifão, chuveiro elétrico, resistência e filtro de água em Parnamirim. Veja preços e peça pelo WhatsApp.",
     h1: "Materiais Hidráulicos em Parnamirim",
     intro: [
       "A parte hidráulica leva e devolve a água da casa: tubos e conexões formam a rede de água e esgoto, registros controlam o fluxo, e torneiras, chuveiros e sifões são os pontos de uso.",

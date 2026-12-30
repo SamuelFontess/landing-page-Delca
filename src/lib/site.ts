@@ -22,6 +22,25 @@ export function whatsAppLink(message = "Olá! Vim pelo site e gostaria de fazer 
 
 export const OG_IMAGE = "/opengraph.jpeg";
 
+export function pageMetadata(title: string, description: string, path: string) {
+  const url = `${SITE_URL}${path}`;
+  return {
+    title,
+    description,
+    alternates: { canonical: url },
+    openGraph: {
+      title,
+      description,
+      url,
+      siteName: SITE_NAME,
+      images: [{ url: OG_IMAGE, width: 1200, height: 630 }],
+      locale: "pt_BR",
+      type: "website" as const,
+    },
+    twitter: { card: "summary_large_image" as const, title, description, images: [OG_IMAGE] },
+  };
+}
+
 export const GA4_MEASUREMENT_ID = "G-MVX7ZR1BM9";
 
 export const CLARITY_PROJECT_ID = "zmzvw5ssqp";

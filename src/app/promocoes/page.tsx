@@ -1,18 +1,11 @@
 import type { Metadata } from "next";
-import { whatsAppLink } from "@/lib/site";
+import { pageMetadata, whatsAppLink } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Promoções de material de construção em Parnamirim",
-  description:
-    "Promoções de materiais de construção da DELCA em Parnamirim/RN: preço, validade e atendimento pelo WhatsApp. Confira as ofertas do dia.",
-  alternates: { canonical: "/promocoes" },
-  openGraph: {
-    title: "Promoções de material de construção em Parnamirim",
-    description:
-      "Promoções de materiais de construção da DELCA em Parnamirim/RN: preço, validade e atendimento pelo WhatsApp. Confira as ofertas do dia.",
-    url: "/promocoes",
-  },
-};
+export const metadata: Metadata = pageMetadata(
+  "Promoções de material de construção em Parnamirim",
+  "Promoções de materiais de construção da DELCA em Parnamirim/RN: preço, validade e atendimento pelo WhatsApp. Confira as ofertas do dia.",
+  "/promocoes",
+);
 
 export default function PromocoesPage() {
   return (

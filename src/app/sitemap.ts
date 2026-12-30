@@ -3,7 +3,7 @@ import { SITE_URL } from "@/lib/site";
 
 const HOME_LAST_UPDATE = "2026-12-23";
 const PRIVACY_LAST_UPDATE = "2026-08-21";
-const CATEGORY_LAST_UPDATE = "2026-12-22";
+const CATEGORY_LAST_UPDATE = "2026-12-30";
 
 const categoryPages: MetadataRoute.Sitemap = [
   "/produtos/material-basico",

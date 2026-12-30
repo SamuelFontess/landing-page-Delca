@@ -5,7 +5,7 @@ import { ArrowRight, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ProductOptions } from "@/components/ProductOptions";
 import { productsData } from "@/data/products";
-import { DELIVERY_AREAS, SITE_URL, whatsAppLink } from "@/lib/site";
+import { DELIVERY_AREAS, pageMetadata, SITE_URL, whatsAppLink } from "@/lib/site";
 
 export const dynamicParams = false;
 
@@ -20,11 +20,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { categoria } = await params;
   const data = productsData.find((item) => item.slug === categoria)!;
-  return {
-    title: data.title,
-    description: data.description,
-    alternates: { canonical: `${SITE_URL}/produtos/${data.slug}` },
-  };
+  return pageMetadata(data.title, data.description, `/produtos/${data.slug}`);
 }
 
 const label = "inline-flex border-l-[3px] border-delca-orange pl-4 text-xs font-bold text-delca-orange tracking-[0.2em] uppercase";
