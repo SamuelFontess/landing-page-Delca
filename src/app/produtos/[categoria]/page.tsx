@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ArrowRight, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ProductOptions } from "@/components/ProductOptions";
-import { productsData } from "@/data/products";
+import { productAnchor, productsData } from "@/data/products";
 import { DELIVERY_AREAS, pageMetadata, SITE_URL, whatsAppLink } from "@/lib/site";
 
 export const dynamicParams = false;
@@ -71,7 +71,8 @@ const CategoryPage = async ({
             {data.products.map((product) => (
               <article
                 key={product.name}
-                className="bg-white border border-gray-200 rounded-2xl overflow-hidden flex flex-col sm:flex-row md:flex-col lg:flex-row"
+                id={productAnchor(product.name)}
+                className="scroll-mt-6 bg-white border border-gray-200 rounded-2xl overflow-hidden flex flex-col sm:flex-row md:flex-col lg:flex-row"
               >
                 <div className="relative w-full sm:w-40 md:w-full lg:w-40 h-44 sm:h-auto md:h-44 lg:h-auto flex-shrink-0 bg-white border-b sm:border-b-0 sm:border-r md:border-b md:border-r-0 lg:border-b-0 lg:border-r border-gray-100">
                   <Image

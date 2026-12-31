@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import Image from 'next/image';
 import Link from 'next/link';
-import { productsData } from '@/data/products';
+import { productAnchor, productsData } from '@/data/products';
 import { Button } from '@/components/ui/button';
 import { ArrowRight } from 'lucide-react';
 
@@ -46,7 +46,7 @@ const ProductsSection = () => {
           </p>
         </motion.div>
 
-        <div className="flex gap-1.5 mb-10 overflow-x-auto pb-1 scrollbar-hide">
+        <div className="grid grid-cols-2 sm:flex gap-1.5 mb-10 sm:overflow-x-auto pb-1 scrollbar-hide">
           {productsData.map(({ category, icon: Icon, color }) => {
             const active = activeCategory === category;
             return (
@@ -62,7 +62,7 @@ const ProductsSection = () => {
                 }`}
               >
                 <Icon className="w-4 h-4 flex-shrink-0" />
-                <span className="hidden sm:inline">{category}</span>
+                <span>{category}</span>
                 {active && (
                   <motion.div
                     layoutId="tab-indicator"
@@ -84,7 +84,7 @@ const ProductsSection = () => {
             {products.map((product) => (
               <article
                 key={product.name}
-                className="bg-white border border-gray-200 rounded-2xl overflow-hidden group flex flex-col hover:-translate-y-1 hover:shadow-md hover:border-gray-300 transition-all duration-200"
+                className="relative bg-white border border-gray-200 rounded-2xl overflow-hidden group flex flex-col hover:-translate-y-1 hover:shadow-md hover:border-gray-300 focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-delca-orange transition-all duration-200"
               >
                 <div className="relative w-full h-44 overflow-hidden bg-white border-b border-gray-100">
                   <Image
@@ -110,6 +110,14 @@ const ProductsSection = () => {
                       </li>
                     ))}
                   </ul>
+                  {/* Link comum: o do Next pré-carregaria dados que o Worker recusa em /produtos. */}
+                  <a
+                    href={`/produtos/${slug}#${productAnchor(product.name)}`}
+                    className="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-orange-700 group-hover:text-zinc-950 transition-colors duration-200 focus:outline-none after:absolute after:inset-0"
+                  >
+                    Ver preços<span className="sr-only"> de {product.name}</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </a>
                 </div>
               </article>
             ))}
