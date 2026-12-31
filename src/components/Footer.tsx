@@ -137,7 +137,6 @@ const Footer = () => {
             </p>
             
             {/* Link comum: com o do Next, voltar remonta a página sem os preços postos pelo Worker. */}
-            {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
             <a href="/politica-de-privacidade" className="text-sm text-gray-400 hover:text-white transition-colors">
               Política de Privacidade
             </a>
