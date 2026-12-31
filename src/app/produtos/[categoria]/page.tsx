@@ -43,9 +43,11 @@ const CategoryPage = async ({
           <nav aria-label="Trilha de navegação" className="text-sm text-zinc-500">
             <ol className="flex flex-wrap gap-2">
               <li>
-                <Link href="/" className="hover:text-white transition-colors duration-200">
+                {/* Link comum: com o do Next, voltar para cá remonta a página sem os preços postos pelo Worker. */}
+                {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+                <a href="/" className="hover:text-white transition-colors duration-200">
                   Início
-                </Link>
+                </a>
               </li>
               <li aria-hidden="true">/</li>
               <li aria-current="page" className="text-zinc-300">{data.category}</li>

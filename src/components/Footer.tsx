@@ -3,7 +3,6 @@
 import { motion } from 'framer-motion';
 import { Phone, Mail, MapPin, Clock, Facebook, Instagram } from 'lucide-react';
 import Image from 'next/image';
-import Link from 'next/link';
 import { WhatsappLogo } from "@phosphor-icons/react";
 import { whatsAppLink } from "@/lib/site";
 
@@ -137,10 +136,11 @@ const Footer = () => {
               © {currentYear} DELCA Construções. Todos os direitos reservados.
             </p>
             
-            {/* Link para a Política de Privacidade */}
-            <Link href="/politica-de-privacidade" className="text-sm text-gray-400 hover:text-white transition-colors">
+            {/* Link comum: com o do Next, voltar remonta a página sem os preços postos pelo Worker. */}
+            {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+            <a href="/politica-de-privacidade" className="text-sm text-gray-400 hover:text-white transition-colors">
               Política de Privacidade
-            </Link>
+            </a>
           </div>
         </div>
       </div>
